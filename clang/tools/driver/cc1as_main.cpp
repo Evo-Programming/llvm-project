@@ -522,7 +522,9 @@ static bool ExecuteAssemblerImpl(AssemblerInvocation &Opts,
   } else if (Opts.RelocationModel == "pic") {
     PIC = true;
   } else {
-    assert(Opts.RelocationModel == "dynamic-no-pic" &&
+    assert((Opts.RelocationModel == "dynamic-no-pic" ||
+            Opts.RelocationModel == "ropi" || Opts.RelocationModel == "rwpi" ||
+            Opts.RelocationModel == "ropi-rwpi") &&
            "Invalid PIC model!");
     PIC = false;
   }
