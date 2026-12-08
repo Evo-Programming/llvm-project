@@ -466,6 +466,10 @@ bool ARMSubtarget::useMovt() const {
 }
 
 bool ARMSubtarget::useFastISel() const {
+  // FastISel does not implement FDPIC GOT addressing or function descriptors.
+  if (isFDPIC())
+    return false;
+
   // Enable fast-isel for any target, for testing only.
   if (ForceFastISel)
     return true;
