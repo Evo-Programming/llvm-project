@@ -217,6 +217,18 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Checkout libc++ sources
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            libcxx/include
+            libcxx/src
+            libcxxabi/include
+            libcxxabi/src
+
+      - name: Package libc++ sources
+        run: tar -czf evo-libcxx-src.tar.gz libcxx/include libcxx/src libcxxabi/include libcxxabi/src
+
       - name: Download ARM toolchain packages
         uses: actions/download-artifact@v8
         with:
@@ -224,7 +236,7 @@ jobs:
           merge-multiple: true
 
       - name: Generate SHA256SUMS
-        run: sha256sum evo-llvm-linux-x64.tar.gz evo-llvm-macos-arm64.tar.gz evo-llvm-windows-x64.zip > SHA256SUMS
+        run: sha256sum evo-llvm-linux-x64.tar.gz evo-llvm-macos-arm64.tar.gz evo-llvm-windows-x64.zip evo-libcxx-src.tar.gz > SHA256SUMS
 
       - name: Publish release
         uses: softprops/action-gh-release@2bc819c87a4e63a4ac4e581a02085318bd49975a # latest as of 2026-05-01
@@ -236,4 +248,5 @@ jobs:
             evo-llvm-linux-x64.tar.gz
             evo-llvm-macos-arm64.tar.gz
             evo-llvm-windows-x64.zip
+            evo-libcxx-src.tar.gz
             SHA256SUMS
