@@ -742,10 +742,10 @@ void ARMAsmPrinter::emitAttributes() {
   ATS.emitTargetAttributes(STI);
 
   // RW data addressing.
-  if (isPositionIndependent()) {
+  if (isPositionIndependent() && !STI.isFDPIC()) {
     ATS.emitAttribute(ARMBuildAttrs::ABI_PCS_RW_data,
                       ARMBuildAttrs::AddressRWPCRel);
-  } else if (STI.isRWPI()) {
+  } else if (STI.isRWPI() || STI.isFDPIC()) {
     // RWPI specific attributes.
     ATS.emitAttribute(ARMBuildAttrs::ABI_PCS_RW_data,
                       ARMBuildAttrs::AddressRWSBRel);
@@ -905,7 +905,7 @@ void ARMAsmPrinter::emitAttributes() {
   }
 
   // We currently do not support using R9 as the TLS pointer.
-  if (STI.isRWPI())
+  if (STI.isRWPI() || STI.isFDPIC())
     ATS.emitAttribute(ARMBuildAttrs::ABI_PCS_R9_use,
                       ARMBuildAttrs::R9IsSB);
   else if (STI.isR9Reserved())
