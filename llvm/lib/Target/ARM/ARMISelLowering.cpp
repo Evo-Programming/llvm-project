@@ -3691,7 +3691,9 @@ SDValue ARMTargetLowering::LowerGlobalAddressFDPIC(SDValue Op,
     }
   }
 
-  bool IsLocalFuncDesc = IsFunc && GV->isDSOLocal() && !GV->isWeakForLinker();
+  bool IsLocalFuncDesc = IsFunc && GV->isDSOLocal() &&
+                         (GV->hasLocalLinkage() || GV->hasHiddenVisibility()) &&
+                         !GV->isWeakForLinker();
   ARMCP::ARMCPModifier Modifier =
       IsFunc ? (IsLocalFuncDesc ? ARMCP::GOTOFFFUNCDESC : ARMCP::GOTFUNCDESC)
              : (UseGOT ? ARMCP::GOT : ARMCP::GOTOFF);
